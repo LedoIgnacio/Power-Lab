@@ -1,3 +1,15 @@
+'''### info:
+    "Arranca" la aplicación.
+    "Arranca" el servidor http.
+
+    Dependencias:
+      pip install Flask
+      pip install mysql-connector-python
+
+    Referencias:
+      https://flask.palletsprojects.com/
+'''
+
 from flask import Flask
 from route import route
 

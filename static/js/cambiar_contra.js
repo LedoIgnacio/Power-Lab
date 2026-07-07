@@ -18,7 +18,7 @@ function validarContra() {
     return error === "";
 }
 
-async function validarFormulario(evento) {
+function validarFormulario(evento) {
     evento.preventDefault();
 
     if (!validarContra()) {
@@ -29,16 +29,20 @@ async function validarFormulario(evento) {
     var pass2 = document.getElementById("Clave2").value;
     var span = document.getElementById("errorMail");
 
-    try {
-        const resp = await fetch("/api/perfil/contrasena", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ pass, pass2 })
-        });
+    // Petición AJAX con XMLHttpRequest
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/perfil/contrasena", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-        const data = await resp.json().catch(() => ({}));
+    xhr.onload = function () {
+        var data = {};
+        try {
+            data = JSON.parse(xhr.responseText);
+        } catch (e) {
+            data = {};
+        }
 
-        if (resp.ok && data.ok) {
+        if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
             span.style.color = "green";
             span.innerText = "Tu contraseña fue actualizada correctamente.";
             document.querySelector("form").reset();
@@ -47,10 +51,14 @@ async function validarFormulario(evento) {
 
         span.style.color = "red";
         span.innerText = data.msg || "No se pudo actualizar la contraseña.";
-    } catch (e) {
+    };
+
+    xhr.onerror = function () {
         span.style.color = "red";
         span.innerText = "No se pudo conectar con el servidor.";
-    }
+    };
+
+    xhr.send(JSON.stringify({ pass: pass, pass2: pass2 }));
 }
 
 function prepararMensajesDeError() {

@@ -14,7 +14,7 @@ function validarNombreApellido(idInput, idError) {
     return error === "";
 }
 
-async function validarFormularioNombreApellido(evento) {
+function validarFormularioNombreApellido(evento) {
     evento.preventDefault();
 
     var valido = true;
@@ -29,16 +29,20 @@ async function validarFormularioNombreApellido(evento) {
     var apellido = document.getElementById("Apellido").value.trim();
     var mensaje = document.getElementById("errorApellido");
 
-    try {
-        const resp = await fetch("/api/perfil/nombre", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nombre, apellido })
-        });
+    // Petición AJAX con XMLHttpRequest
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/perfil/nombre", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-        const data = await resp.json().catch(() => ({}));
+    xhr.onload = function () {
+        var data = {};
+        try {
+            data = JSON.parse(xhr.responseText);
+        } catch (e) {
+            data = {};
+        }
 
-        if (resp.ok && data.ok) {
+        if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
             mensaje.style.color = "green";
             mensaje.innerText = "Tu nombre y apellido fueron actualizados correctamente.";
             document.querySelector("form").reset();
@@ -47,10 +51,14 @@ async function validarFormularioNombreApellido(evento) {
 
         mensaje.style.color = "red";
         mensaje.innerText = data.msg || "No se pudo actualizar.";
-    } catch (e) {
+    };
+
+    xhr.onerror = function () {
         mensaje.style.color = "red";
         mensaje.innerText = "No se pudo conectar con el servidor.";
-    }
+    };
+
+    xhr.send(JSON.stringify({ nombre: nombre, apellido: apellido }));
 }
 
 function prepararMensajesDeError() {

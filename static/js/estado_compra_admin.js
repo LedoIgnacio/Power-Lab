@@ -12,25 +12,33 @@ function hideDetalle(id) {
   tr.style.display = "none";
 }
 
-async function actualizarEstadoPedido(pedidoId, estado) {
-  const msg = document.getElementById("msg-" + pedidoId);
+function actualizarEstadoPedido(pedidoId, estado) {
+  var msg = document.getElementById("msg-" + pedidoId);
   if (msg) msg.textContent = " ...";
 
-  try {
-    const r = await fetch("/api/admin/pedido/estado", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pedido_id: Number(pedidoId), estado })
-    });
+  // Petición AJAX con XMLHttpRequest
+  var xhr = new XMLHttpRequest();
+  xhr.open("POST", "/api/admin/pedido/estado", true);
+  xhr.setRequestHeader("Content-Type", "application/json");
 
-    const j = await r.json().catch(() => ({ ok: false, msg: "Respuesta inválida" }));
+  xhr.onload = function () {
+    var j = { ok: false, msg: "Respuesta inválida" };
+    try {
+      j = JSON.parse(xhr.responseText);
+    } catch (e) {
+      j = { ok: false, msg: "Respuesta inválida" };
+    }
 
     if (msg) {
       msg.textContent = j.ok ? " ✅" : (" ❌ " + (j.msg || "Error"));
     }
-  } catch (e) {
+  };
+
+  xhr.onerror = function () {
     if (msg) msg.textContent = " ❌ Error de red";
-  }
+  };
+
+  xhr.send(JSON.stringify({ pedido_id: Number(pedidoId), estado: estado }));
 }
 
 document.addEventListener("DOMContentLoaded", () => {

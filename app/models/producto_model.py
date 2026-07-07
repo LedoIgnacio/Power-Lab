@@ -1,3 +1,11 @@
+'''### info:
+    ACCESO A LOS DATOS: PRODUCTO
+    Gestiona todos los accesos a la información de la tabla 'producto':
+    alta de productos, listados para el catálogo y consulta de sabores
+    disponibles.
+    Utiliza el módulo '_mysql_db' para acceder a la base de datos.
+'''
+
 from app._mysql_db import selectDB, insertDB
 
 
@@ -8,6 +16,13 @@ class ProductoModel:
     # =========================
     @staticmethod
     def crear_producto(configDB, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor):
+        ''' Info:
+            Agrega un nuevo producto (un registro) en la tabla
+            'producto'.
+            Recibe 'configDB' los datos de conexión y los datos del
+            producto a cargar.
+            Retorna la cantidad de filas insertadas (1 si salió bien).
+        '''
         sql = """
             INSERT INTO producto (id, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor)
             VALUES (NULL, %s, %s, %s, %s, %s, %s, %s, %s)
@@ -17,6 +32,12 @@ class ProductoModel:
 
     @staticmethod
     def listar_todos(configDB):
+        ''' Info:
+            Obtiene todos los productos de la tabla 'producto', sin
+            agrupar.
+            Recibe 'configDB' los datos de conexión.
+            Retorna una lista con todas las filas de la tabla.
+        '''
         sql = """
             SELECT id, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor
             FROM producto
@@ -26,6 +47,11 @@ class ProductoModel:
 
     @staticmethod
     def listar_por_categoria(configDB, categoria):
+        ''' Info:
+            Obtiene los productos que pertenecen a una categoría.
+            Recibe 'configDB' los datos de conexión y 'categoria'.
+            Retorna una lista con las filas encontradas.
+        '''
         sql = """
             SELECT id, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor
             FROM producto
@@ -36,6 +62,11 @@ class ProductoModel:
 
     @staticmethod
     def obtener_por_id(configDB, id_producto):
+        ''' Info:
+            Obtiene un producto puntual a partir de su id.
+            Recibe 'configDB' los datos de conexión y 'id_producto'.
+            Retorna la fila del producto, o None si no existe.
+        '''
         sql = """
             SELECT id, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor
             FROM producto
@@ -51,13 +82,18 @@ class ProductoModel:
     # =========================
     @staticmethod
     def listar_unicos(configDB, categoria=None, marca=None, sabor=None):
-        """
-        Devuelve 1 fila por (nombre, marca).
-        - id = MIN(id) (id representativo)
-        - stock = SUM(stock) (stock total entre sabores)
-        - imagen = MIN(imagen) (una imagen representativa)
-        - categoria/sabor = MIN(...) (solo representativo)
-        """
+        ''' Info:
+            Arma el catálogo agrupando los productos por (nombre, marca),
+            de forma que cada sabor cargado como fila aparte no se
+            repita como si fuera otro producto distinto.
+            Recibe 'configDB' los datos de conexión, y opcionalmente
+            'categoria', 'marca' y 'sabor' para filtrar el resultado.
+            Retorna 1 fila por (nombre, marca):
+                - id = MIN(id) (id representativo)
+                - stock = SUM(stock) (stock total entre sabores)
+                - imagen = MIN(imagen) (una imagen representativa)
+                - categoria/sabor = MIN(...) (solo representativo)
+        '''
         sql = """
             SELECT
                 MIN(id)            AS id,
@@ -100,10 +136,13 @@ class ProductoModel:
     # =========================
     @staticmethod
     def obtener_unico_por_id(configDB, id_producto):
-        """
-        Dado un id (por ejemplo el MIN(id) del catálogo),
-        devuelve el producto "único" (agregado por nombre+marca).
-        """
+        ''' Info:
+            Dado un id (por ejemplo el MIN(id) que devuelve el
+            catálogo), obtiene el producto "único" agregado por
+            (nombre, marca).
+            Recibe 'configDB' los datos de conexión y 'id_producto'.
+            Retorna la fila agregada, o None si no existe.
+        '''
         # 1) saco nombre+marca del id
         base = selectDB(
             configDB,
@@ -136,10 +175,13 @@ class ProductoModel:
 
     @staticmethod
     def listar_sabores_por_id(configDB, id_producto):
-        """
-        Devuelve todos los sabores disponibles para el producto "único"
-        (mismo nombre+marca del id_producto).
-        """
+        ''' Info:
+            Obtiene todos los sabores disponibles para el producto
+            "único" que comparte el mismo (nombre, marca) que
+            'id_producto'.
+            Recibe 'configDB' los datos de conexión y 'id_producto'.
+            Retorna una lista de filas de un solo campo (el sabor).
+        '''
         base = selectDB(
             configDB,
             "SELECT nombre, marca FROM producto WHERE id = %s LIMIT 1",

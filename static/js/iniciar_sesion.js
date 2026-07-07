@@ -33,7 +33,7 @@ function validarPassword(idInput, idError) {
     return error === "";
 }
 
-async function validarFormularioLogin(evento) {
+function validarFormularioLogin(evento) {
     var valido = true;
 
     if (!validarEmail("Email", "errorEmail")) valido = false;
@@ -47,31 +47,35 @@ async function validarFormularioLogin(evento) {
     }
 
     // Si pasa validación -> hacemos login real contra Flask
-    const email = document.getElementById("Email").value.trim();
-    const pass = document.getElementById("Clave").value;
+    var email = document.getElementById("Email").value.trim();
+    var pass = document.getElementById("Clave").value;
 
     // Mensaje general (lo creamos si no existe)
-    let msg = document.getElementById("login-msg");
+    var msg = document.getElementById("login-msg");
     if (!msg) {
         msg = document.createElement("p");
         msg.id = "login-msg";
         msg.style.marginTop = "10px";
         msg.style.color = "red";
-        const form = document.querySelector("form");
+        var form = document.querySelector("form");
         form.appendChild(msg);
     }
     msg.textContent = "";
 
-    try {
-        const resp = await fetch("/api/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, pass })
-        });
+    // Petición AJAX con XMLHttpRequest
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/login", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-        const data = await resp.json().catch(() => ({}));
+    xhr.onload = function () {
+        var data = {};
+        try {
+            data = JSON.parse(xhr.responseText);
+        } catch (e) {
+            data = {};
+        }
 
-        if (resp.ok && data.ok) {
+        if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
             // Si querés mantener esto:
             usuarioEmail = email;
             if (typeof actualizarHeader === "function") {
@@ -83,9 +87,13 @@ async function validarFormularioLogin(evento) {
         }
 
         msg.textContent = data.msg || "Email o contraseña incorrectos.";
-    } catch (e) {
+    };
+
+    xhr.onerror = function () {
         msg.textContent = "No se pudo conectar con el servidor.";
-    }
+    };
+
+    xhr.send(JSON.stringify({ email: email, pass: pass }));
 }
 
 function prepararMensajesDeError() {

@@ -14,7 +14,7 @@ function validarEmail(idInput, idError) {
     return error === "";
 }
 
-async function validarFormularioEmail(evento) {
+function validarFormularioEmail(evento) {
     evento.preventDefault();
 
     if (!validarEmail("Email", "errorEmail")) {
@@ -24,16 +24,20 @@ async function validarFormularioEmail(evento) {
     var email = document.getElementById("Email").value.trim();
     var mensaje = document.getElementById("errorEmail");
 
-    try {
-        const resp = await fetch("/api/perfil/email", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email })
-        });
+    // Petición AJAX con XMLHttpRequest
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/perfil/email", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-        const data = await resp.json().catch(() => ({}));
+    xhr.onload = function () {
+        var data = {};
+        try {
+            data = JSON.parse(xhr.responseText);
+        } catch (e) {
+            data = {};
+        }
 
-        if (resp.ok && data.ok) {
+        if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
             mensaje.style.color = "green";
             mensaje.innerText = "Tu correo fue actualizado correctamente.";
             document.querySelector("form").reset();
@@ -42,10 +46,14 @@ async function validarFormularioEmail(evento) {
 
         mensaje.style.color = "red";
         mensaje.innerText = data.msg || "No se pudo actualizar el correo.";
-    } catch (e) {
+    };
+
+    xhr.onerror = function () {
         mensaje.style.color = "red";
         mensaje.innerText = "No se pudo conectar con el servidor.";
-    }
+    };
+
+    xhr.send(JSON.stringify({ email: email }));
 }
 
 function prepararMensajesDeError() {

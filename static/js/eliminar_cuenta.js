@@ -1,4 +1,4 @@
-async function validarFormularioEliminar(evento) {
+function validarFormularioEliminar(evento) {
     evento.preventDefault();
 
     var span = document.getElementById("errorEliminar");
@@ -7,26 +7,34 @@ async function validarFormularioEliminar(evento) {
         return;
     }
 
-    try {
-        const resp = await fetch("/api/perfil/eliminar", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({})
-        });
+    // Petición AJAX con XMLHttpRequest
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/perfil/eliminar", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
 
-        const data = await resp.json().catch(() => ({}));
+    xhr.onload = function () {
+        var data = {};
+        try {
+            data = JSON.parse(xhr.responseText);
+        } catch (e) {
+            data = {};
+        }
 
-        if (resp.ok && data.ok) {
+        if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
             window.location.href = data.redirect || "/";
             return;
         }
 
         span.style.color = "red";
         span.innerText = data.msg || "No se pudo eliminar la cuenta.";
-    } catch (e) {
+    };
+
+    xhr.onerror = function () {
         span.style.color = "red";
         span.innerText = "No se pudo conectar con el servidor.";
-    }
+    };
+
+    xhr.send(JSON.stringify({}));
 }
 
 document.addEventListener("DOMContentLoaded", function () {
