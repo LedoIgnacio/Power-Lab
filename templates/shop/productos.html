@@ -22,7 +22,7 @@
         <nav class="Menu-links">
             <a href="{{ url_for('perfil') }}">PERFIL</a>
             <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-            <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
             <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
 
@@ -43,7 +43,7 @@
 
         <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
 
@@ -66,6 +66,8 @@
                 <option value="energia" {% if categoria == "energia" %}selected{% endif %}>Energía</option>
                 <option value="preparacion_peso" {% if categoria == "preparacion_peso" %}selected{% endif %}>Preparación y Ganador de Peso</option>
                 <option value="recetas" {% if categoria == "recetas" %}selected{% endif %}>Recetas</option>
+                <option value="recuperacion" {% if categoria == "recuperacion" %}selected{% endif %}>Recuperación</option>
+                <option value="descuento" {% if categoria == "descuento" %}selected{% endif %}>Descuento</option>
             </select>
 
             <label for="Marcas">Marcas</label>

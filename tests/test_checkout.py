@@ -8,47 +8,47 @@ from app.config_db import POWERLAB_DB
 from app.models.usuario_model import UsuarioModel
 from app.models.producto_model import ProductoModel
 from app.models.pedido_model import PedidoModel
-from app.models.pedido_detalle_model import PedidoDetalleModel
 
 def main():
-    # Login
+    # Simula lo que hace pedido_finalizar_post: login -> crear pedido -> crear detalle
+
     user = UsuarioModel.login(POWERLAB_DB, "ignacioledo@uca.edu.ar", "1234")
     if not user:
         print("LOGIN FAIL")
         return
     id_usuario = user[0]
+    print("USUARIO ID:", id_usuario)
 
-    # Obtener o crear carrito
-    carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
-    if not carrito:
-        PedidoModel.crear_carrito(POWERLAB_DB, id_usuario)
-        carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
-
-    id_pedido = carrito[0]
-    print("CARRITO:", id_pedido)
-
-    # Asegurar al menos 1 item (agrego producto id 1)
-    p = ProductoModel.obtener_por_id(POWERLAB_DB, 1)
+    p = ProductoModel.obtener_unico_por_id(POWERLAB_DB, 1)
     if not p:
-        print("NO PROD 1")
+        print("NO EXISTE PRODUCTO ID 1")
         return
-    PedidoDetalleModel.agregar_item(POWERLAB_DB, id_pedido, p[0], 1, p[4])
 
-    # Recalcular total y actualizar
-    total = PedidoDetalleModel.calcular_total_pedido(POWERLAB_DB, id_pedido)
-    PedidoModel.actualizar_total(POWERLAB_DB, id_pedido, total)
-    print("TOTAL CARRITO:", total)
+    id_producto = p[0]
+    precio = p[4]
+    cantidad = 2
+    total = precio * cantidad
 
-    # Checkout: cerrar carrito -> en_proceso
-    PedidoModel.cerrar_carrito_en_proceso(POWERLAB_DB, id_pedido)
-    print("CHECKOUT OK -> en_proceso")
+    PedidoModel.crear_pedido(POWERLAB_DB, id_usuario, "no_pagado", total)
 
-    # Mis compras: listar pedidos no-carrito
-    compras = PedidoModel.listar_por_usuario(POWERLAB_DB, id_usuario)
-    print("MIS COMPRAS:", len(compras))
-    for ped in compras[:5]:
-        # pedido: (id, id_usuario, fecha_hora, estado, total)
-        print("PEDIDO:", ped[0], ped[3], ped[4])
+    id_pedido = PedidoModel.obtener_ultimo_pedido_id_usuario(POWERLAB_DB, id_usuario)
+    if not id_pedido:
+        print("NO SE PUDO CREAR EL PEDIDO")
+        return
+    print("PEDIDO CREADO:", id_pedido)
+
+    PedidoModel.crear_detalle(POWERLAB_DB, id_pedido, id_producto, cantidad, precio)
+    print("DETALLE AGREGADO:", id_producto, "x", cantidad)
+
+    # Mis compras: el pedido tiene que aparecer
+    pedidos = PedidoModel.listar_pedidos_por_usuario(POWERLAB_DB, id_usuario) or []
+    print("MIS COMPRAS:", len(pedidos))
+
+    items = PedidoModel.listar_items_por_pedido_ids(POWERLAB_DB, [id_pedido]) or []
+    print("ITEMS DEL PEDIDO:", len(items))
+    for it in items:
+        # (id_pedido, id_producto, cantidad, precio_uni, nombre, descripcion, imagen, sabor)
+        print(it)
 
 if __name__ == "__main__":
     main()

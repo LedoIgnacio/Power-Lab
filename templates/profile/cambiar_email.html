@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Power.Lab</title>
-    <link rel="stylesheet" href="../../static/css/main/index.css">
-    <link rel="stylesheet" href="../../static/css/pages/cambiar_email.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main/index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/cambiar_email.css') }}">
     <!-- Cargar íconos de Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -13,16 +13,16 @@
 <body>
     <header class="Encabezado">
         <div class="Titulo-container">
-            <a href="../public/index.html" class="Boton-Inicio">
+            <a href="{{ url_for('index') }}" class="Boton-Inicio">
                 <h1 class="Titulo-header">Power.Lab</h1>
                 <i class="fas fa-dumbbell" style="color: #d2cfcf; font-size: 48px;"></i>
             </a>
         </div>
         <nav class="Menu-links">
-            <a href="../profile/perfil.html">PERFIL</a>
-            <a href="../shop/productos.html">PRODUCTOS</a>
-            <a href="../shop/productos.html">DESCUENTOS</a>
-            <a href="../shop/mis_compras.html">MIS COMPRAS</a>
+            <a href="{{ url_for('perfil') }}">PERFIL</a>
+            <a href="{{ url_for('productos') }}">PRODUCTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
+            <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
         {% if session.get("user_id") %}
             <span class="Inicio-sesion">
@@ -38,16 +38,16 @@
                     Iniciar sesión/<br>Registrarse
                 </a>
             {% endif %}
-        <a href="../shop/carrito.html" class="Boton-carrito">
+        <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
 
     <div class="Slate-1">
-        <form action="CambiarEmail.php" method="post">
-            <label for="Email">Ingrese su nuevo Email:</label>
-            <input type="text" name="Email" id="Email"> 
+        <form id="formCambiarEmail">
+            <label for="Email">Ingrese su nuevo email:</label>
+            <input type="text" name="Email" id="Email">
             <button type="submit">Cambiar</button>
         </form>
     </div>
@@ -71,11 +71,11 @@
         <div class="Metodos-pago">
             <i class="fab fa-cc-visa"></i>
             <i class="fab fa-cc-mastercard"></i>
-            <img src="../../static/img/logos/mercadopago.png" alt="Mercado Pago">
+            <img src="{{ url_for('static', filename='img/logos/mercadopago.png') }}" alt="Mercado Pago">
         </div>
     </footer>
 
-    <script src="../../static/js/cambiar_email.js"></script>
+    <script src="{{ url_for('static', filename='js/cambiar_email.js') }}"></script>
 
 </body>
 </html>

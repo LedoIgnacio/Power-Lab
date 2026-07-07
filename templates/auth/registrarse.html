@@ -22,7 +22,7 @@
         <nav class="Menu-links">
             <a href="{{ url_for('perfil') }}">PERFIL</a>
             <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-            <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
             <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
         {% if session.get("user_id") %}
@@ -41,7 +41,7 @@
             {% endif %}
         <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
 
@@ -53,14 +53,13 @@
             <label for="Apellido">Apellido:</label>
             <input type="text" name="apellido" id="Apellido"><br>
 
-            <label for="Email">Correo electronico:</label>
+            <label for="Email">Correo electrónico:</label>
             <input type="text" name="email" id="Email"><br>
 
-            <label for="Direccion">Direccion (Calle y numero):</label>
+            <label for="Direccion">Dirección (Calle y número):</label>
             <input type="text" name="direccion" id="Direccion"><br>
 
-
-            <label for="Telefono">Telefono (opcional):</label>
+            <label for="Telefono">Teléfono (opcional):</label>
             <input type="tel" name="telefono" id="Telefono"><br>
 
             <label for="Clave1">Contraseña:</label>
@@ -71,8 +70,8 @@
 
             <button type="submit">Registrarse</button>
             <p class="Txt-link-1">
-                Ya tenes cuenta ? 
-                <a href="{{ url_for('login_get') }}">Iniciar Sesion</a>
+                Ya tenés cuenta?
+                <a href="{{ url_for('login_get') }}">Iniciar sesión</a>
             </p>
         </form>
     </div>
@@ -100,7 +99,6 @@
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
     <script src="{{ url_for('static', filename='js/registrarse.js') }}"></script>
 
 </body>

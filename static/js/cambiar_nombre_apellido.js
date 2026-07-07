@@ -14,26 +14,55 @@ function validarNombreApellido(idInput, idError) {
     return error === "";
 }
 
-function validarFormularioNombreApellido(evento) {
+async function validarFormularioNombreApellido(evento) {
+    evento.preventDefault();
+
     var valido = true;
-    if (!validarNombreApellido("NombreApellido", "errorNombreApellido")) valido = false;
+    if (!validarNombreApellido("Nombre", "errorNombre")) valido = false;
+    if (!validarNombreApellido("Apellido", "errorApellido")) valido = false;
 
     if (!valido) {
-        evento.preventDefault();
-    } else {
-        evento.preventDefault();
-        var mensaje = document.getElementById("errorNombreApellido");
-        mensaje.style.color = "green";
-        mensaje.innerText = "Tu nombre y apellido fueron actualizados correctamente.";
-        document.querySelector("form").reset();
+        return;
+    }
+
+    var nombre = document.getElementById("Nombre").value.trim();
+    var apellido = document.getElementById("Apellido").value.trim();
+    var mensaje = document.getElementById("errorApellido");
+
+    try {
+        const resp = await fetch("/api/perfil/nombre", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nombre, apellido })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+
+        if (resp.ok && data.ok) {
+            mensaje.style.color = "green";
+            mensaje.innerText = "Tu nombre y apellido fueron actualizados correctamente.";
+            document.querySelector("form").reset();
+            return;
+        }
+
+        mensaje.style.color = "red";
+        mensaje.innerText = data.msg || "No se pudo actualizar.";
+    } catch (e) {
+        mensaje.style.color = "red";
+        mensaje.innerText = "No se pudo conectar con el servidor.";
     }
 }
 
 function prepararMensajesDeError() {
-    if (!document.getElementById("errorNombreApellido")) {
+    if (!document.getElementById("errorNombre")) {
         var span = document.createElement("span");
-        span.id = "errorNombreApellido";
-        document.getElementById("NombreApellido").after(span);
+        span.id = "errorNombre";
+        document.getElementById("Nombre").after(span);
+    }
+    if (!document.getElementById("errorApellido")) {
+        var span2 = document.createElement("span");
+        span2.id = "errorApellido";
+        document.getElementById("Apellido").after(span2);
     }
 }
 

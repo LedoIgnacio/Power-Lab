@@ -13,6 +13,7 @@ html, body {
     align-items: center;
     background-color: #333;
     min-height: 600px;
+    margin-bottom: 0;
 }
 
 form
@@ -28,6 +29,11 @@ form
     font-family: 'Copperplate', Serif;
     width: 400px;
     max-width: 400px;
+}
+
+form p {
+    line-height: 1.5;
+    margin: 0;
 }
 
 button

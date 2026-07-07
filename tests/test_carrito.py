@@ -4,52 +4,45 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
-from app.config_db import POWERLAB_DB
-from app.models.usuario_model import UsuarioModel
-from app.models.producto_model import ProductoModel
-from app.models.pedido_model import PedidoModel
-from app.models.pedido_detalle_model import PedidoDetalleModel
+from controller import _cart_totals
 
 def main():
-    # 1) Login para obtener id_usuario
-    user = UsuarioModel.login(POWERLAB_DB, "ignacioledo@uca.edu.ar", "1234")
-    if not user:
-        print("LOGIN FAIL")
-        return
-    id_usuario = user[0]
-    print("USUARIO ID:", id_usuario)
+    # el carrito real vive en la sesión de Flask (dict de key -> item),
+    # acá lo simulamos para probar el cálculo de totales/contador
 
-    # 2) Obtener o crear carrito
-    carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
-    if not carrito:
-        PedidoModel.crear_carrito(POWERLAB_DB, id_usuario)
-        carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
+    # carrito vacío
+    items, total, count = _cart_totals({})
+    print("VACIO -> items:", len(items), "total:", total, "count:", count)
 
-    id_pedido = carrito[0]
-    print("CARRITO ID:", id_pedido)
+    # carrito con un producto
+    cart = {
+        "5:chocolate": {
+            "key": "5:chocolate",
+            "producto_id": 5,
+            "sabor": "chocolate",
+            "nombre": "Whey X Pro",
+            "marca": "Ena",
+            "precio": 45900,
+            "imagen": "/static/img/productos/WheyXpro.jpg",
+            "cantidad": 2
+        }
+    }
+    items, total, count = _cart_totals(cart)
+    print("1 ITEM x2 -> items:", len(items), "total:", total, "count:", count)
 
-    # 3) Elegir un producto y agregarlo
-    p = ProductoModel.obtener_por_id(POWERLAB_DB, 1)
-    if not p:
-        print("NO EXISTE PRODUCTO ID 1")
-        return
-
-    id_producto = p[0]
-    precio = p[4]
-    PedidoDetalleModel.agregar_item(POWERLAB_DB, id_pedido, id_producto, 2, precio)
-    print("ITEM AGREGADO:", id_producto, "x2")
-
-    # 4) Recalcular total y actualizar pedido
-    total = PedidoDetalleModel.calcular_total_pedido(POWERLAB_DB, id_pedido)
-    PedidoModel.actualizar_total(POWERLAB_DB, id_pedido, total)
-    print("TOTAL ACTUALIZADO:", total)
-
-    # 5) Mostrar detalle
-    items = PedidoDetalleModel.listar_por_pedido(POWERLAB_DB, id_pedido)
-    print("ITEMS:", len(items))
-    for it in items[:5]:
-        # (pd.id, pd.id_pedido, pd.id_producto, cantidad, precio_uni, nombre, marca)
-        print(it)
+    # carrito con dos productos distintos
+    cart["8:neutro"] = {
+        "key": "8:neutro",
+        "producto_id": 8,
+        "sabor": "neutro",
+        "nombre": "Creatina Micronizada",
+        "marca": "Ena",
+        "precio": 38000,
+        "imagen": "/static/img/productos/EnaCreatina.jpg",
+        "cantidad": 1
+    }
+    items, total, count = _cart_totals(cart)
+    print("2 ITEMS -> items:", len(items), "total:", total, "count:", count)
 
 if __name__ == "__main__":
     main()

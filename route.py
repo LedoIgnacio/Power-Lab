@@ -5,6 +5,16 @@ from controller import (
     auth_login_post,
     auth_logout,
     profile_perfil,
+    profile_cambiar_email_get,
+    profile_cambiar_email_api,
+    profile_cambiar_nombre_get,
+    profile_cambiar_nombre_api,
+    profile_cambiar_telefono_get,
+    profile_cambiar_telefono_api,
+    profile_cambiar_contra_get,
+    profile_cambiar_contra_api,
+    profile_eliminar_cuenta_get,
+    profile_eliminar_cuenta_api,
     shop_productos,
     shop_carrito,
     shop_pago,
@@ -54,6 +64,46 @@ def route(app):
     @app.route("/perfil", methods=["GET"])
     def perfil():
         return profile_perfil()
+
+    @app.route("/perfil/email", methods=["GET"])
+    def perfil_email():
+        return profile_cambiar_email_get()
+
+    @app.route("/api/perfil/email", methods=["POST"])
+    def api_perfil_email():
+        return profile_cambiar_email_api()
+
+    @app.route("/perfil/nombre", methods=["GET"])
+    def perfil_nombre():
+        return profile_cambiar_nombre_get()
+
+    @app.route("/api/perfil/nombre", methods=["POST"])
+    def api_perfil_nombre():
+        return profile_cambiar_nombre_api()
+
+    @app.route("/perfil/telefono", methods=["GET"])
+    def perfil_telefono():
+        return profile_cambiar_telefono_get()
+
+    @app.route("/api/perfil/telefono", methods=["POST"])
+    def api_perfil_telefono():
+        return profile_cambiar_telefono_api()
+
+    @app.route("/perfil/contrasena", methods=["GET"])
+    def perfil_contra():
+        return profile_cambiar_contra_get()
+
+    @app.route("/api/perfil/contrasena", methods=["POST"])
+    def api_perfil_contra():
+        return profile_cambiar_contra_api()
+
+    @app.route("/perfil/eliminar", methods=["GET"])
+    def perfil_eliminar():
+        return profile_eliminar_cuenta_get()
+
+    @app.route("/api/perfil/eliminar", methods=["POST"])
+    def api_perfil_eliminar():
+        return profile_eliminar_cuenta_api()
 
     @app.route("/productos", methods=["GET"])
     def productos():

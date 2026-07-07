@@ -22,7 +22,7 @@
   <nav class="Menu-links">
     <a href="{{ url_for('perfil') }}">PERFIL</a>
     <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-    <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+    <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
     <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
   </nav>
 
@@ -78,7 +78,7 @@
 
               <td>
                 <select class="select-estado" data-pedido="{{ p['id'] }}">
-                  {% for s in ["no_pagado","en_proceso","entregado","carrito"] %}
+                  {% for s in ["no_pagado","en_proceso","en_envio","entregado"] %}
                     <option value="{{ s }}" {% if s==p["estado"] %}selected{% endif %}>{{ s }}</option>
                   {% endfor %}
                 </select>

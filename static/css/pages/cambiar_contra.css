@@ -10,13 +10,13 @@ html, body {
     margin-left: 10px;
     max-width: 600px;
     color: #d2cfcf;
-    font-family: 'Copperfield','Serif';
+    font-family: 'Copperplate', Serif;
 }
 
 .parrafo{
     margin-left: 10px;
     color: #d2cfcf;
-    font-family: 'Copperfield','Serif';
+    font-family: 'Copperplate', Serif;
     font-size: 20px;
     line-height: 5;
 
@@ -40,7 +40,7 @@ html, body {
     justify-content: center;
     font-size: 30px;
     color: #d2cfcf;
-    font-family: 'Copperfield','Serif';
+    font-family: 'Copperplate', Serif;
 }
 
 .informacion form{

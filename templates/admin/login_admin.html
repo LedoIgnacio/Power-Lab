@@ -23,7 +23,7 @@
         <nav class="Menu-links">
             <a href="{{ url_for('perfil') }}">PERFIL</a>
             <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-            <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
             <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
         {% if session.get("user_id") %}
@@ -43,7 +43,7 @@
 
         <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
       
@@ -52,13 +52,10 @@
             <p style="color:red; margin-bottom:10px;">{{ error }}</p>
         {% endif %}
         <form method="POST" action="{{ url_for('admin_login_post_route') }}">
-            <label for="Email">Correo electronico:</label>
+            <label for="Email">Correo electrónico:</label>
             <input type="text" name="email" id="Email"><br><br>
             <label for="Clave">Contraseña:</label>
             <input type="password" name="pass" id="Clave">
-            <p class="Txt-link-1">
-                Olvidaste tu contraseña ? <a href="#">Cambiar contraseña</a>
-            </p><br>
             <button type="submit">Iniciar Sesión</button>
         </form>
     </div>

@@ -9,12 +9,6 @@ function limpiarError(idError) {
     span.innerText = "";
 }
 
-function mostrarExito(mensaje) {
-    var span = document.getElementById("mensajeExito");
-    span.innerText = mensaje;
-    span.style.color = "green";
-}
-
 function validarTexto(idInput, idError) {
     var valor = document.getElementById(idInput).value.trim();
 
@@ -83,27 +77,18 @@ function prepararMensajesDeError() {
         }
     }
 
-    if (!document.getElementById("mensajeExito")) {
-        var exito = document.createElement("span");
-        exito.id = "mensajeExito";
-        exito.style.display = "block";
-        exito.style.marginTop = "10px";
-        var boton = document.querySelector("button");
-        boton.after(exito);
-    }
 }
 
 function validarFormularioCargar(evento) {
-    evento.preventDefault();
-
     var ok1 = validarTexto("NombreMarca", "errorNombre");
     var ok2 = validarPrecio("Precio", "errorPrecio");
     var ok3 = validarTexto("Descripcion", "errorDescripcion");
     var ok4 = validarImagen("Imagen", "errorImagen");
 
-    if (ok1 && ok2 && ok3 && ok4) {
-        mostrarExito("Producto cargado correctamente.");
-        document.querySelector("form").reset();
+    // Si falla la validación, frenamos el submit. Si está todo bien,
+    // dejamos que el formulario se envíe normal (POST real a Flask).
+    if (!(ok1 && ok2 && ok3 && ok4)) {
+        evento.preventDefault();
     }
 }
 

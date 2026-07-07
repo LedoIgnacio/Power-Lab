@@ -4,67 +4,51 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
-from app.config_db import POWERLAB_DB
-from app.models.usuario_model import UsuarioModel
-from app.models.producto_model import ProductoModel
-from app.models.pedido_model import PedidoModel
-from app.models.pedido_detalle_model import PedidoDetalleModel
+from controller import _cart_totals
 
 def main():
-    # Login
-    user = UsuarioModel.login(POWERLAB_DB, "ignacioledo@uca.edu.ar", "1234")
-    if not user:
-        print("LOGIN FAIL")
-        return
-    id_usuario = user[0]
+    # simula las mismas operaciones que /api/cart/update y /api/cart/remove
+    # hacen sobre el dict de carrito guardado en sesión
 
-    # carrito
-    carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
-    if not carrito:
-        PedidoModel.crear_carrito(POWERLAB_DB, id_usuario)
-        carrito = PedidoModel.obtener_carrito_activo(POWERLAB_DB, id_usuario)
+    cart = {
+        "1:vainilla": {
+            "key": "1:vainilla",
+            "producto_id": 1,
+            "sabor": "vainilla",
+            "nombre": "Whey Protein",
+            "marca": "Ena",
+            "precio": 38900,
+            "imagen": "/static/img/productos/WheyProtein.jpg",
+            "cantidad": 1
+        }
+    }
 
-    id_pedido = carrito[0]
-    print("CARRITO:", id_pedido)
+    # inc
+    cart["1:vainilla"]["cantidad"] += 1
+    items, total, count = _cart_totals(cart)
+    print("INC -> cantidad:", cart["1:vainilla"]["cantidad"], "count:", count)
 
-    # producto id 1
-    p = ProductoModel.obtener_por_id(POWERLAB_DB, 1)
-    if not p:
-        print("NO PROD 1")
-        return
-    id_producto = p[0]
-    precio = p[4]
+    # set a 5
+    cart["1:vainilla"]["cantidad"] = 5
+    items, total, count = _cart_totals(cart)
+    print("SET 5 -> cantidad:", cart["1:vainilla"]["cantidad"], "total:", total)
 
-    # asegurar que exista un item (lo agregamos)
-    PedidoDetalleModel.agregar_item(POWERLAB_DB, id_pedido, id_producto, 1, precio)
-    print("AGREGO item x1")
+    # dec hasta llegar a 0 -> se elimina
+    cart["1:vainilla"]["cantidad"] -= 1
+    if cart["1:vainilla"]["cantidad"] <= 0:
+        cart.pop("1:vainilla", None)
+    items, total, count = _cart_totals(cart)
+    print("DEC a 4 -> items:", len(items), "count:", count)
 
-    # actualizar cantidad a 3
-    PedidoDetalleModel.actualizar_cantidad(POWERLAB_DB, id_pedido, id_producto, 3)
-    print("UPDATE cantidad -> 3")
-
-    # recalcular total
-    total = PedidoDetalleModel.calcular_total_pedido(POWERLAB_DB, id_pedido)
-    PedidoModel.actualizar_total(POWERLAB_DB, id_pedido, total)
-    print("TOTAL:", total)
-
-    # eliminar item
-    PedidoDetalleModel.eliminar_item(POWERLAB_DB, id_pedido, id_producto)
-    print("DELETE item")
-
-    # recalcular total
-    total = PedidoDetalleModel.calcular_total_pedido(POWERLAB_DB, id_pedido)
-    PedidoModel.actualizar_total(POWERLAB_DB, id_pedido, total)
-    print("TOTAL:", total)
-
-    # vaciar carrito
-    PedidoDetalleModel.vaciar_pedido(POWERLAB_DB, id_pedido)
-    print("VACIAR carrito")
-
-    # total final
-    total = PedidoDetalleModel.calcular_total_pedido(POWERLAB_DB, id_pedido)
-    PedidoModel.actualizar_total(POWERLAB_DB, id_pedido, total)
-    print("TOTAL FINAL:", total)
+    # remove directo
+    cart["1:vainilla"] = {
+        "key": "1:vainilla", "producto_id": 1, "sabor": "vainilla",
+        "nombre": "Whey Protein", "marca": "Ena", "precio": 38900,
+        "imagen": "/static/img/productos/WheyProtein.jpg", "cantidad": 3
+    }
+    cart.pop("1:vainilla", None)
+    items, total, count = _cart_totals(cart)
+    print("REMOVE -> items:", len(items), "total:", total, "count:", count)
 
 if __name__ == "__main__":
     main()

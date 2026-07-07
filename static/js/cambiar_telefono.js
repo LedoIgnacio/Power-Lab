@@ -15,18 +15,37 @@ function validarTelefono(idInput, idError) {
     return error === "";
 }
 
-function validarFormularioTelefono(evento) {
-    var valido = true;
-    if (!validarTelefono("Telefono", "errorTelefono")) valido = false;
+async function validarFormularioTelefono(evento) {
+    evento.preventDefault();
 
-    if (!valido) {
-        evento.preventDefault();
-    } else {
-        evento.preventDefault();
-        var mensaje = document.getElementById("errorTelefono");
-        mensaje.style.color = "green";
-        mensaje.innerText = "Tu número de teléfono fue actualizado correctamente.";
-        document.querySelector("form").reset();
+    if (!validarTelefono("Telefono", "errorTelefono")) {
+        return;
+    }
+
+    var telefono = document.getElementById("Telefono").value.trim();
+    var mensaje = document.getElementById("errorTelefono");
+
+    try {
+        const resp = await fetch("/api/perfil/telefono", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ telefono })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+
+        if (resp.ok && data.ok) {
+            mensaje.style.color = "green";
+            mensaje.innerText = "Tu número de teléfono fue actualizado correctamente.";
+            document.querySelector("form").reset();
+            return;
+        }
+
+        mensaje.style.color = "red";
+        mensaje.innerText = data.msg || "No se pudo actualizar.";
+    } catch (e) {
+        mensaje.style.color = "red";
+        mensaje.innerText = "No se pudo conectar con el servidor.";
     }
 }
 

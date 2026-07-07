@@ -14,6 +14,7 @@ html, body {
     padding: 50px;
     background-color: #333;
     min-height: 500px;
+    margin-bottom: 0;
 }
 
 .Box,
@@ -22,7 +23,7 @@ html, body {
     background-color: #1a1a1a;
     color: #d2cfcf;
     padding: 10px;
-    font-family: "Copperplat", serif;
+    font-family: "Copperplate", serif;
     border: 1px solid #d2cfcf;
     border-radius: 15px;
     width: 250px;
@@ -34,7 +35,7 @@ html, body {
     background-color: #1a1a1a;
     color: #d2cfcf;
     padding: 10px;
-    font-family: "Copperplat", serif;
+    font-family: "Copperplate", serif;
     border: 1px solid #d2cfcf;
     border-radius: 15px;
     width: 250px;

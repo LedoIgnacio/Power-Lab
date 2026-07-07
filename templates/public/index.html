@@ -21,7 +21,7 @@
         <nav class="Menu-links">
             <a href="{{ url_for('perfil') }}">PERFIL</a>
             <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-            <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
             <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
         
@@ -42,7 +42,7 @@
 
         <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
 
@@ -53,22 +53,22 @@
     </div>
 
     <div class="Slate-1">
-        <a href="../shop/productos.html?categoria=Recuperación" class="Tarjeta1">
+        <a href="{{ url_for('productos', categoria='recuperacion') }}" class="Tarjeta1">
             <img src="{{ url_for('static', filename='img/productos/WheyProtein.jpg') }}" alt="WheyProtein">
             <span class="Txt-boton1">RECUPERACIÓN</span>
         </a>
 
-        <a href="../shop/productos.html?categoria=Creatina" class="Tarjeta1">
+        <a href="{{ url_for('productos', categoria='creatina') }}" class="Tarjeta1">
             <img src="{{ url_for('static', filename='img/productos/EnaCreatina.jpg') }}" alt="EnaCreatina">
             <span class="Txt-boton1">FUERZA Y RESISTENCIA</span>
         </a>
 
-        <a href="../shop/productos.html?categoria=Energía" class="Tarjeta1">
+        <a href="{{ url_for('productos', categoria='energia') }}" class="Tarjeta1">
             <img src="{{ url_for('static', filename='img/productos/EnaGel.jpg') }}" alt="EnaEnergyGel">
             <span class="Txt-boton1">ENERGÍA</span>
         </a>
 
-        <a href="../shop/productos.html?categoria=Preparación-GanadorPeso" class="Tarjeta1">
+        <a href="{{ url_for('productos', categoria='preparacion_peso') }}" class="Tarjeta1">
             <img src="{{ url_for('static', filename='img/productos/PreEntreno.jpg') }}" alt="PreEntreno">
             <span class="Txt-boton1">PREPARACIÓN Y +PESO</span>
         </a>
@@ -81,18 +81,18 @@
     </div>
 
     <div class="Slate-2">
-        <a href="../shop/productos.html" class="Tarjeta2">
-            <img src="{{ url_for('static', filename='img/productos/Granger-Pancakes-proteicos.jpg') }}" alt="PancakesProteicos">
+        <a href="{{ url_for('productos') }}" class="Tarjeta2">
+            <img src="{{ url_for('static', filename='img/productos/Granger-Pancakes-Proteicos.jpg') }}" alt="PancakesProteicos">
             <span class="Txt-boton2">PANCAKES PROTEICOS</span>
         </a>
 
-        <a href="../shop/productos.html" class="Tarjeta2">
+        <a href="{{ url_for('productos') }}" class="Tarjeta2">
             <img src="{{ url_for('static', filename='img/productos/keto-pancakes-granger.jpg') }}" alt="KetoPancakes">
             <span class="Txt-boton2">KETO PANCAKES</span>
         </a>
 
-        <a href="../shop/productos.html" class="Tarjeta2">
-            <img src="{{ url_for('static', filename='img/productos/Granger-Cupcakes-proteicos.jpg') }}" alt="CupcakesProteicos">
+        <a href="{{ url_for('productos') }}" class="Tarjeta2">
+            <img src="{{ url_for('static', filename='img/productos/granger-cupcakes-proteicos.jpg') }}" alt="CupcakesProteicos">
             <span class="Txt-boton2">CUPCAKES PROTEICOS</span>
         </a>
     </div>
@@ -109,7 +109,7 @@
                 <i class="fa-solid fa-truck"></i>
             </div>
             <div class="Txt-envios">
-                <h3 class="Titulo-envios">Envios</h3>
+                <h3 class="Titulo-envios">Envíos</h3>
                 <p class="Descripcion-envios">a domicilio.</p>
             </div>
         </div>

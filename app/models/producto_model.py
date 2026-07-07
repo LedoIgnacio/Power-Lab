@@ -1,4 +1,4 @@
-from app._mysql_db import selectDB
+from app._mysql_db import selectDB, insertDB
 
 
 class ProductoModel:
@@ -6,6 +6,15 @@ class ProductoModel:
     # =========================
     # LISTADOS "CRUD" (sin agrupar)
     # =========================
+    @staticmethod
+    def crear_producto(configDB, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor):
+        sql = """
+            INSERT INTO producto (id, nombre, marca, descripcion, precio, stock, imagen, categoria, sabor)
+            VALUES (NULL, %s, %s, %s, %s, %s, %s, %s, %s)
+        """
+        val = (nombre, marca, descripcion, precio, stock, imagen, categoria, sabor)
+        return insertDB(configDB, sql, val)
+
     @staticmethod
     def listar_todos(configDB):
         sql = """

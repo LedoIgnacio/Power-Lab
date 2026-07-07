@@ -89,21 +89,20 @@ th
   color: #d2cfcf;
 }
 
-.Confirmacion-de-pago
-{
-  text-align: end;
-}
-
-.Filtro-preparacion,
-.Filtro-envio,
-.Filtro-entrega,
-.Filtro-de-pago {
+.select-estado {
   background-color: #1a1a1a;
   color: #d2cfcf;
   border-radius: 6px;
   padding: 4px 6px;
-  border: none;
+  border: 1px solid #d2cfcf;
   font-family: "Copperplate", serif;
+  cursor: pointer;
+}
+
+.msg {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
 }
 
 .Ver-compras {

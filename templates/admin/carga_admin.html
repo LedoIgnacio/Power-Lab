@@ -21,7 +21,7 @@
   <nav class="Menu-links">
     <a href="{{ url_for('perfil') }}">PERFIL</a>
     <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-    <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+    <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
     <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
   </nav>
 
@@ -36,7 +36,7 @@
 
   <a href="{{ url_for('carrito') }}" class="Boton-carrito">
     <i class="fa-solid fa-cart-shopping"></i>
-    <span class="Contador">0</span>
+    <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
   </a>
 </header>
 
@@ -52,11 +52,33 @@
     <label for="Precio">Precio:</label>
     <input type="number" name="Precio" id="Precio" required>
 
-    <label for="Descripcion">Descripcion del producto:</label>
+    <label for="Descripcion">Descripción del producto:</label>
     <input type="text" name="Descripcion" id="Descripcion" required><br>
 
-    <label for="Descuentos">Descuentos (Opcional):</label>
-    <input type="text" name="Descuentos" id="Descuentos"><br>
+    <label for="Categoria">Categoría:</label>
+    <select name="Categoria" id="Categoria" required>
+      <option value="proteina">Proteína</option>
+      <option value="creatina">Creatina</option>
+      <option value="preentreno">Pre-entreno</option>
+      <option value="energia">Energía</option>
+      <option value="preparacion_peso">Preparación y Ganador de Peso</option>
+      <option value="recetas">Recetas</option>
+      <option value="recuperacion">Recuperación</option>
+      <option value="descuento">Descuento</option>
+    </select>
+
+    <label for="Sabor">Sabor:</label>
+    <select name="Sabor" id="Sabor" required>
+      <option value="chocolate">Chocolate</option>
+      <option value="vainilla">Vainilla</option>
+      <option value="cookiescream">Cookies & Cream</option>
+      <option value="strawberry">Strawberry</option>
+      <option value="neutro">Neutro</option>
+      <option value="fruitpunch">Fruit Punch</option>
+      <option value="citrus">Citrus</option>
+      <option value="uva">Uva</option>
+      <option value="lemonade">Lemonade</option>
+    </select>
 
     <label for="Imagen">Agregar Imagen (Link):</label>
     <input type="text" name="Imagen" id="Imagen" required><br>
@@ -88,6 +110,8 @@
     <img src="{{ url_for('static', filename='img/logos/mercadopago.png') }}" alt="Mercado Pago">
   </div>
 </footer>
+
+<script src="{{ url_for('static', filename='js/carga_admin.js') }}"></script>
 
 </body>
 </html>

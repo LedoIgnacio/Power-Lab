@@ -1,31 +1,55 @@
-function validarEmail(idInput, idError) {
-    var texto = document.getElementById(idInput).value.trim();
+function validarContra() {
+    var pass1 = document.getElementById("Clave1").value;
+    var pass2 = document.getElementById("Clave2").value;
     var error = "";
 
-    if (texto === "") {
-        error = "Debe ingresar un correo.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto)) {
-        error = "Debe ingresar un correo válido.";
+    if (pass1 === "" || pass2 === "") {
+        error = "Debe completar ambos campos.";
+    } else if (pass1 !== pass2) {
+        error = "Las contraseñas no coinciden.";
+    } else if (pass1.length > 15) {
+        error = "La contraseña puede tener como máximo 15 caracteres.";
     }
 
-    var span = document.getElementById(idError);
+    var span = document.getElementById("errorMail");
     span.innerText = error;
     span.style.color = "red";
 
     return error === "";
 }
 
-function validarFormulario(evento) {
-    var valido = validarEmail("mail", "errorMail");
+async function validarFormulario(evento) {
+    evento.preventDefault();
 
-    if (!valido) {
-        evento.preventDefault();
-    } else {
-        evento.preventDefault();
-        var span = document.getElementById("errorMail");
-        span.style.color = "green";
-        span.innerText = "Se envió un email para cambiar tu contraseña.";
-        document.querySelector("form").reset();
+    if (!validarContra()) {
+        return;
+    }
+
+    var pass = document.getElementById("Clave1").value;
+    var pass2 = document.getElementById("Clave2").value;
+    var span = document.getElementById("errorMail");
+
+    try {
+        const resp = await fetch("/api/perfil/contrasena", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pass, pass2 })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+
+        if (resp.ok && data.ok) {
+            span.style.color = "green";
+            span.innerText = "Tu contraseña fue actualizada correctamente.";
+            document.querySelector("form").reset();
+            return;
+        }
+
+        span.style.color = "red";
+        span.innerText = data.msg || "No se pudo actualizar la contraseña.";
+    } catch (e) {
+        span.style.color = "red";
+        span.innerText = "No se pudo conectar con el servidor.";
     }
 }
 
@@ -35,7 +59,7 @@ function prepararMensajesDeError() {
         span.id = "errorMail";
         span.style.display = "block";
         span.style.marginTop = "5px";
-        document.getElementById("mail").after(span);
+        document.getElementById("Clave2").after(span);
     }
 }
 

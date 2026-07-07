@@ -22,7 +22,7 @@
         <nav class="Menu-links">
             <a href="{{ url_for('perfil') }}">PERFIL</a>
             <a href="{{ url_for('productos') }}">PRODUCTOS</a>
-            <a href="{{ url_for('productos') }}">DESCUENTOS</a>
+            <a href="{{ url_for('productos', categoria='descuento') }}">DESCUENTOS</a>
             <a href="{{ url_for('mis_compras') }}">MIS COMPRAS</a>
         </nav>
         {% if session.get("user_id") %}
@@ -41,25 +41,22 @@
             {% endif %}
         <a href="{{ url_for('carrito') }}" class="Boton-carrito">
             <i class="fa-solid fa-cart-shopping"></i>
-            <span class="Contador">0</span>
+            <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
         </a>
     </header>
       
     <div class="Slate-1">
         <form method="POST" action="{{ url_for('login_post') }}">
-            <label for="Email">Correo electronico:</label>
+            <label for="Email">Correo electrónico:</label>
             <input type="text" name="email" id="Email"><br><br>
             <label for="Clave">Contraseña:</label>
             <input type="password" name="pass" id="Clave">
-            <p class="Txt-link-1">
-                Olvidaste tu contraseña ? <a href="../11-Cambiar Contra/Contraseña.html">Cambiar contraseña</a>
-            </p><br>
             <button type="submit">Iniciar Sesión</button>
             {% if error %}
             <p>{{ error }}</p>
             {% endif %}
             <p class="Txt-link-2">
-                No tenes cuenta ? <a href="{{ url_for('registrarse') }}">Registrarse</a>
+                No tenés cuenta? <a href="{{ url_for('registrarse') }}">Registrarse</a>
             </p>
         </form>
     </div>
@@ -87,7 +84,6 @@
         </div>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/header.js') }}"></script>
     <script src="{{ url_for('static', filename='js/iniciar_sesion.js') }}"></script>
 
 </body>

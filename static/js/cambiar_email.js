@@ -14,18 +14,37 @@ function validarEmail(idInput, idError) {
     return error === "";
 }
 
-function validarFormularioEmail(evento) {
-    var valido = true;
-    if (!validarEmail("Email", "errorEmail")) valido = false;
+async function validarFormularioEmail(evento) {
+    evento.preventDefault();
 
-    if (!valido) {
-        evento.preventDefault();
-    } else {
-        evento.preventDefault();
-        var mensaje = document.getElementById("errorEmail");
-        mensaje.style.color = "green";
-        mensaje.innerText = "Tu correo fue actualizado correctamente.";
-        document.querySelector("form").reset();
+    if (!validarEmail("Email", "errorEmail")) {
+        return;
+    }
+
+    var email = document.getElementById("Email").value.trim();
+    var mensaje = document.getElementById("errorEmail");
+
+    try {
+        const resp = await fetch("/api/perfil/email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+
+        if (resp.ok && data.ok) {
+            mensaje.style.color = "green";
+            mensaje.innerText = "Tu correo fue actualizado correctamente.";
+            document.querySelector("form").reset();
+            return;
+        }
+
+        mensaje.style.color = "red";
+        mensaje.innerText = data.msg || "No se pudo actualizar el correo.";
+    } catch (e) {
+        mensaje.style.color = "red";
+        mensaje.innerText = "No se pudo conectar con el servidor.";
     }
 }
 
