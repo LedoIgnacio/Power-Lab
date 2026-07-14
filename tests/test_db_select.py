@@ -5,12 +5,11 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
     
-from app.config_db import POWERLAB_DB
-from app._mysql_db import selectDB
+from _mysql_db import selectDB, BASE
 
 def main():
     sql = "SELECT * FROM producto"
-    res = selectDB(POWERLAB_DB, sql)
+    res = selectDB(BASE, sql)
 
     if res is None:
         print("ERROR: selectDB devolvió None (falló conexión o query).")

@@ -159,7 +159,6 @@ function validarFormularioRegistro(evento) {
             msg.textContent = "Registro exitoso. Redirigiendo a login...";
             document.querySelector("form").reset();
 
-            // opcional: header local (si lo usás)
             usuarioNombre = nombre + " " + apellido;
             if (typeof actualizarHeader === "function") {
                 actualizarHeader();

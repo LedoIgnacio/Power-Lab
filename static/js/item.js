@@ -76,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function () {
       var countEl = document.getElementById("cartCount");
       if (countEl) countEl.textContent = data.count || 0;
 
-      // opcional: te lo mando al carrito directo
       window.location.href = "/carrito";
     });
   });

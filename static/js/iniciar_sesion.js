@@ -76,7 +76,6 @@ function validarFormularioLogin(evento) {
         }
 
         if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
-            // Si querés mantener esto:
             usuarioEmail = email;
             if (typeof actualizarHeader === "function") {
                 actualizarHeader();

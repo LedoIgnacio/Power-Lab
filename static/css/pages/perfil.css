@@ -28,7 +28,7 @@ html, body {
     border-radius: 15px;
     width: 250px;
     box-sizing: border-box;
-    height: 180px;
+    min-height: 180px;
 }
 
 .BoxCompras {
@@ -40,7 +40,7 @@ html, body {
     border-radius: 15px;
     width: 250px;
     box-sizing: border-box;
-    height: 180px;
+    min-height: 180px;
 }
 
 .Boton {
@@ -78,7 +78,7 @@ html, body {
     border-radius: 15px;
     width: 250px;
     box-sizing: border-box;
-    height: 180px;
+    min-height: 180px;
 }
 
 .BoxCompras .Boton,
@@ -95,6 +95,14 @@ html, body {
 .Boton-rojo:hover {
     background-color: #b73131;
     color: #fff;
+}
+
+/* El email (y textos largos sin espacios) se ajustan dentro de la caja */
+.BoxDatos h2,
+.Box h3 {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 

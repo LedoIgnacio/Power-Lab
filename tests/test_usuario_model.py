@@ -4,12 +4,11 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
-from app.config_db import POWERLAB_DB
-from app.models.usuario_model import UsuarioModel
+from model import *
 
 def main():
     # usa un usuario que exista en tu SQL
-    user = UsuarioModel.login(POWERLAB_DB, "ignacioledo@uca.edu.ar", "1234")
+    user = obtenerUsuarioXEmailPass("ignacioledo@uca.edu.ar", "1234")
 
     if not user:
         print("LOGIN: FAIL")

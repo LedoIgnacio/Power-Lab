@@ -40,6 +40,12 @@
   </a>
 </header>
 
+<nav class="Admin-nav">
+  <a href="{{ url_for('admin_carga_route') }}" class="active">Cargar productos</a>
+  <a href="{{ url_for('admin_estado_compra_route') }}">Estado de compras</a>
+  <a href="{{ url_for('logout') }}" class="Admin-nav-logout">Logout</a>
+</nav>
+
 <div class="Cargar-Productos-Admin">
   {% if error %}
     <p style="color:#ff9a9a; padding:10px;">{{ error }}</p>
@@ -85,14 +91,6 @@
 
     <button type="submit">Cargar Producto</button>
   </form>
-</div>
-
-<div style="margin: 15px 0;">
-  <a href="{{ url_for('admin_carga_route') }}">Carga Admin</a>
-  <span> | </span>
-  <a href="{{ url_for('admin_estado_compra_route') }}">Estado de compras</a>
-  <span> | </span>
-  <a href="{{ url_for('logout') }}">Logout</a>
 </div>
 
 <footer class="Pie-pagina">

@@ -6,50 +6,7 @@
     Envía una respuesta al cliente que realizó la petición.
 '''
 
-from controller import (
-    home,
-    auth_registrarse,
-    auth_login_get,
-    auth_login_post,
-    auth_logout,
-    profile_perfil,
-    profile_cambiar_email_get,
-    profile_cambiar_email_api,
-    profile_cambiar_nombre_get,
-    profile_cambiar_nombre_api,
-    profile_cambiar_telefono_get,
-    profile_cambiar_telefono_api,
-    profile_cambiar_contra_get,
-    profile_cambiar_contra_api,
-    profile_eliminar_cuenta_get,
-    profile_eliminar_cuenta_api,
-    shop_productos,
-    shop_carrito,
-    shop_pago,
-    shop_mis_compras,
-    admin_login_get,
-    admin_login_post,
-    admin_carga,
-    admin_estado_compra,
-    auth_login_api,
-    auth_registrarse_api,
-    shop_item,
-
-    # carrito AJAX
-    cart_get_api,
-    cart_add_api,
-    cart_update_api,
-    cart_remove_api,
-    cart_clear_api,
-
-    # finalizar compra
-    pedido_finalizar_post,
-
-    # admin estado pedido
-    admin_update_estado_pedido_api,
-)
-
-from controller import admin_crear_producto_post
+from controller import *
 
 def route(app):
     ''' Info:

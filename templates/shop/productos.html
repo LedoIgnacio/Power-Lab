@@ -55,7 +55,6 @@
 
     <div class="Slate-1">
 
-        <!-- ✅ FORM GET que alimenta /productos?categoria=...&marca=...&sabor=... -->
         <form class="Filtro" method="GET" action="{{ url_for('productos') }}">
             <label for="Categorias">Categorias</label>
             <select id="Categorias" name="categoria" onchange="this.form.submit()">
@@ -73,7 +72,6 @@
             <label for="Marcas">Marcas</label>
             <select id="Marcas" name="marca" onchange="this.form.submit()">
                 <option value="" {% if not marca %}selected{% endif %}>Todas</option>
-                <!-- 👇 value en minúscula para matchear controller/model -->
                 <option value="ena" {% if marca == "ena" %}selected{% endif %}>Ena</option>
                 <option value="star" {% if marca == "star" %}selected{% endif %}>Star Nutrition</option>
                 <option value="granger" {% if marca == "granger" %}selected{% endif %}>Granger</option>
@@ -93,7 +91,6 @@
                 <option value="lemonade" {% if sabor == "lemonade" %}selected{% endif %}>Lemonade</option>
             </select>
 
-            <!-- Botón opcional (por si querés filtrar sin onchange). Si no lo querés, borrarlo. -->
             <noscript>
                 <button type="submit">Filtrar</button>
             </noscript>

@@ -472,6 +472,49 @@ body {
   margin-bottom: 10px;
 }
 
+/* Barra de navegación del panel de administración */
+.Admin-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px 20px;
+  background-color: #333;
+}
+
+.Admin-nav a {
+  font-family: 'Copperplate', Serif;
+  font-size: 16px;
+  color: #1a1a1a;
+  background-color: #d2cfcf;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.Admin-nav a:hover {
+  background-color: #747f87;
+  color: #fff;
+}
+
+/* Marca la pantalla actual dentro del panel */
+.Admin-nav a.active {
+  background-color: #111;
+  color: #d2cfcf;
+  outline: 2px solid #d2cfcf;
+}
+
+/* Botón de logout, en rojo */
+.Admin-nav a.Admin-nav-logout {
+  background-color: #d64545;
+  color: #fff;
+}
+
+.Admin-nav a.Admin-nav-logout:hover {
+  background-color: #b73131;
+}
+
 /* ========================== */
 /* RESPONSIVE - DISPOSITIVOS */
 /* ========================== */

@@ -41,6 +41,12 @@
   </a>
 </header>
 
+<nav class="Admin-nav">
+  <a href="{{ url_for('admin_carga_route') }}">Cargar productos</a>
+  <a href="{{ url_for('admin_estado_compra_route') }}" class="active">Estado de compras</a>
+  <a href="{{ url_for('logout') }}" class="Admin-nav-logout">Logout</a>
+</nav>
+
 <div class="container">
   <div class="tabla-wrapper">
     <h2>Listado de Pedidos</h2>
