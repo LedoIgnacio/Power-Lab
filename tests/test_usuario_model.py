@@ -8,7 +8,7 @@ from model import *
 
 def main():
     # usa un usuario que exista en tu SQL
-    user = obtenerUsuarioXEmailPass("ignacioledo@uca.edu.ar", "1234")
+    user = obtenerUsuarioXEmailPass("ignacio.ledo@demo.com", "1234")
 
     if not user:
         print("LOGIN: FAIL")

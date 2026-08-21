@@ -9,7 +9,7 @@ from model import *
 def main():
     # Simula lo que hace pedido_finalizar_post: login -> crear pedido -> crear detalle
 
-    user = obtenerUsuarioXEmailPass("ignacioledo@uca.edu.ar", "1234")
+    user = obtenerUsuarioXEmailPass("ignacio.ledo@demo.com", "1234")
     if not user:
         print("LOGIN FAIL")
         return

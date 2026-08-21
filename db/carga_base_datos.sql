@@ -15,18 +15,18 @@ SELECT * FROM pedido_detalle;
 --------------------------------------------------------------------------------------------------------
 --CARGA DE USUARIOS NUEVOS
 INSERT INTO usuario(id, nombre, apellido, email, telefono, direccion, pass, tipo_usuario) VALUES
-(NULL, "Ignacio", "Ledo", "ignacioledo@uca.edu.ar", "1155244402", "Ibera 2865", "1234", "usuario"), 
-(NULL, "Alejo", "Pisani", "alejopisani@uca.edu.ar", "112435432", "St.Thomas 111", "4321", "admin"),
-(NULL, "Ivan", "Finamore", "ivanfinamore@uca.edu.ar", "1187453782", "Libertador 111", "0987", "usuario");
+(NULL, "Ignacio", "Ledo", "ignacio.ledo@demo.com", "1141112233", "Av. Cabildo 1200", "1234", "usuario"), 
+(NULL, "Alejo", "Pisani", "alejo.pisani@demo.com", "1142223344", "Av. Santa Fe 850", "4321", "admin"),
+(NULL, "Ivan", "Finamore", "ivan.finamore@demo.com", "1143334455", "Av. Corrientes 2400", "0987", "usuario");
 
 INSERT INTO usuario VALUES
-(4, "Tomás", "Fernández", "tomas.fernandez@uca.edu.ar", "1112345678", "Avenida 742", "6575", "usuario"),
-(5, "Julieta", "Gómez", "julieta.gomez@uca.edu.ar", "1122334455", "San Martín 2045", "8345", "usuario"),
-(6, "Mateo", "Martínez", "mateo.martinez@uca.edu.ar", "1133445566", "Belgrano 889", "7658", "usuario"),
-(7, "Bianca", "Sosa", "bianca.sosa@uca.edu.ar", "1144556677", "Rivadavia 3012", "6759", "usuario"),
-(8, "Joaquín", "Herrera", "joaquin.herrera@uca.edu.ar", "1155667788", "Corrientes 1743", "6765", "usuario"),
-(9, "Delfina", "Molina", "delfina.molina@uca.edu.ar", "1166778899", "Castelli 501", "8923", "usuario"),
-(10, "Nicolás", "Castro", "nicolas.castro@uca.edu.ar", "1177889900", "Mariano Castex 283", "1549", "usuario");
+(4, "Tomás", "Fernández", "tomas.fernandez@demo.com", "1112345678", "Avenida 742", "6575", "usuario"),
+(5, "Julieta", "Gómez", "julieta.gomez@demo.com", "1122334455", "San Martín 2045", "8345", "usuario"),
+(6, "Mateo", "Martínez", "mateo.martinez@demo.com", "1133445566", "Belgrano 889", "7658", "usuario"),
+(7, "Bianca", "Sosa", "bianca.sosa@demo.com", "1144556677", "Rivadavia 3012", "6759", "usuario"),
+(8, "Joaquín", "Herrera", "joaquin.herrera@demo.com", "1155667788", "Corrientes 1743", "6765", "usuario"),
+(9, "Delfina", "Molina", "delfina.molina@demo.com", "1166778899", "Castelli 501", "8923", "usuario"),
+(10, "Nicolás", "Castro", "nicolas.castro@demo.com", "1177889900", "Mariano Castex 283", "1549", "usuario");
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 
