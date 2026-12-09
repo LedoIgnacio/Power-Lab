@@ -686,14 +686,11 @@ def auth_registrarse_api():
     password=(data.get("pass") or "").strip()
     password2=(data.get("pass2") or "").strip()
 
-    if not nombre or not apellido or not email or not direccion or not password or not password2:
+    if not nombre or not apellido or not email or not direccion or not telefono or not password or not password2:
         return jsonify({"ok": False, "msg": "Faltan datos obligatorios"}), 400
 
     if password!=password2:
         return jsonify({"ok": False, "msg": "Las contraseñas no coinciden"}), 400
-
-    if telefono=="":
-        telefono=None
 
     ok=crearUsuario(nombre, apellido, email, telefono, direccion, password)
 

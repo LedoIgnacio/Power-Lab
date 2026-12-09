@@ -108,6 +108,17 @@ function validarPassword() {
     return true;
 }
 
+function validarTelefono() {
+    var texto = document.getElementById("Telefono").value.trim();
+
+    if (texto === "") {
+        mostrarError("Telefono", "Este campo es obligatorio.");
+        return false;
+    }
+    limpiarError("Telefono");
+    return true;
+}
+
 function validarFormularioRegistro(evento) {
     evento.preventDefault();
 
@@ -116,8 +127,9 @@ function validarFormularioRegistro(evento) {
     var okDireccion = validarDireccion();
     var okEmail = validarEmail();
     var okPassword = validarPassword();
+    var okTelefono = validarTelefono();
 
-    if (!(okNombre && okApellido && okDireccion && okEmail && okPassword)) {
+    if (!(okNombre && okApellido && okDireccion && okEmail && okTelefono && okPassword)) {
         return;
     }
 
@@ -191,7 +203,7 @@ function validarFormularioRegistro(evento) {
 }
 
 function prepararMensajesDeError() {
-    var ids = ["Nombre", "Apellido", "Direccion", "Email", "Clave2"];
+    var ids = ["Nombre", "Apellido", "Direccion", "Email", "Telefono", "Clave2"];
     for (var i = 0; i < ids.length; i++) {
         var campo = document.getElementById(ids[i]);
         if (!document.getElementById("error-" + ids[i])) {
