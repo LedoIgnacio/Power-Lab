@@ -76,10 +76,6 @@ function validarFormularioLogin(evento) {
         }
 
         if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
-            usuarioEmail = email;
-            if (typeof actualizarHeader === "function") {
-                actualizarHeader();
-            }
 
             window.location.href = data.redirect || "/";
             return;
