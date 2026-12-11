@@ -171,14 +171,7 @@ function validarFormularioRegistro(evento) {
             msg.textContent = "Registro exitoso. Redirigiendo a login...";
             document.querySelector("form").reset();
 
-            usuarioNombre = nombre + " " + apellido;
-            if (typeof actualizarHeader === "function") {
-                actualizarHeader();
-            }
-
-            setTimeout(function () {
-                window.location.href = data.redirect || "/login";
-            }, 700);
+            setTimeout(function () {window.location.href = data.redirect || "/login"; }, 700);
             return;
         }
 
