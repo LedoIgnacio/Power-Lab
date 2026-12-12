@@ -49,12 +49,7 @@ def _cart_totals(cart):
     count=0
 
     for it in items:
-        cant=it.get("cantidad", it.get("qty", 1))
-
-        # normalizo para adelante
-        it["cantidad"]=cant
-        it.pop("qty", None)
-
+        cant=it.get("cantidad", 1)
         precio=it.get("precio", 0)
         total+=(precio*cant)
         count+=cant
@@ -792,9 +787,6 @@ def cart_update_api():
     cart=_get_cart()
     if not key or key not in cart:
         return jsonify({"ok": False, "msg": "Item inexistente"}), 404
-
-    cart[key]["cantidad"]=cart[key].get("cantidad", cart[key].get("qty", 1))
-    cart[key].pop("qty", None)
 
     if action=="set":
         try:
