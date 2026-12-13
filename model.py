@@ -229,11 +229,7 @@ def obtenerProductoUnicoXId(id_producto):
         Retorna la fila agregada, o None si no existe.
     '''
     # 1) saco nombre+marca del id
-    base=selectDB(
-        BASE,
-        "SELECT nombre, marca FROM producto WHERE id=%s LIMIT 1",
-        (id_producto,)
-    )
+    base=selectDB(BASE, "SELECT nombre, marca FROM producto WHERE id=%s LIMIT 1", (id_producto,))
     if not base:
         return None
 
@@ -265,11 +261,7 @@ def listarSaboresXId(id_producto):
         Recibe 'id_producto'.
         Retorna una lista de filas de un solo campo (el sabor).
     '''
-    base=selectDB(
-        BASE,
-        "SELECT nombre, marca FROM producto WHERE id=%s LIMIT 1",
-        (id_producto,)
-    )
+    base=selectDB(BASE,"SELECT nombre, marca FROM producto WHERE id=%s LIMIT 1",(id_producto,))
     if not base:
         return []
 

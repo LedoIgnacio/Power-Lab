@@ -222,13 +222,6 @@ def route(app):
     ##########################################################################
     # API CARRITO (AJAX)
     ##########################################################################
-    @app.route("/api/cart/get", methods=["GET"])
-    def api_cart_get():
-        ''' Info:
-            Ruta AJAX que devuelve el estado actual del carrito.
-        '''
-        return cart_get_api()
-
     @app.route("/api/cart/add", methods=["POST"])
     def api_cart_add():
         ''' Info:
@@ -249,13 +242,6 @@ def route(app):
             Ruta AJAX que elimina un item del carrito.
         '''
         return cart_remove_api()
-
-    @app.route("/api/cart/clear", methods=["POST"])
-    def api_cart_clear():
-        ''' Info:
-            Ruta AJAX que vacía el carrito por completo.
-        '''
-        return cart_clear_api()
 
     ##########################################################################
     # API ADMIN - ESTADO PEDIDO

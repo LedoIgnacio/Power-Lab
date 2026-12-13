@@ -43,7 +43,7 @@
 
     <a href="{{ url_for('carrito') }}" class="Boton-carrito">
       <i class="fa-solid fa-cart-shopping"></i>
-      <span class="Contador" id="cartCount">0</span>
+      <span class="Contador" id="cartCount">{{ count if count else 0 }}</span>
     </a>
   </header>
 
@@ -67,10 +67,9 @@
       <label for="Sabores">Sabores:</label>
       <select id="Sabores" name="sabor">
         <option value="">Seleccionar</option>
-
         {% if sabores and sabores|length > 0 %}
           {% for s in sabores %}
-            <option value="{{ s }}" {% if sabor_sel and s.lower()==sabor_sel.lower() %}selected{% endif %}>
+            <option value="{{ s }}">
               {{ s }}
             </option>
           {% endfor %}

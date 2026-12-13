@@ -27,30 +27,7 @@ function postJSON(url, data, callback) {
   xhr.send(JSON.stringify(data || {}));
 }
 
-function refreshCartCount() {
-  var xhr = new XMLHttpRequest();
-  xhr.open("GET", "/api/cart/get", true);
-
-  xhr.onload = function () {
-    var json = {};
-    try {
-      json = JSON.parse(xhr.responseText);
-    } catch (e) {
-      json = {};
-    }
-
-    if (xhr.status >= 200 && xhr.status < 300 && json.ok) {
-      var countEl = document.getElementById("cartCount");
-      if (countEl) countEl.textContent = json.count || 0;
-    }
-  };
-
-  xhr.send();
-}
-
 document.addEventListener("DOMContentLoaded", function () {
-  refreshCartCount();
-
   var btn = document.getElementById("btnAddCart");
   var sel = document.getElementById("Sabores");
   var err = document.getElementById("error-sabor");
@@ -72,9 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
         alert(errMsg);
         return;
       }
-
-      var countEl = document.getElementById("cartCount");
-      if (countEl) countEl.textContent = data.count || 0;
 
       window.location.href = "/carrito";
     });

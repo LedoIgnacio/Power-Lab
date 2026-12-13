@@ -378,7 +378,7 @@ def shop_item(id_producto):
     if sabor_sel and sabor_sel.lower() not in [s.lower() for s in sabores]:
         sabor_sel=None
 
-    return render_template("shop/item.html", p=producto, sabores=sabores, sabor_sel=sabor_sel)
+    return render_template("shop/item.html", p=producto, sabores=sabores, sabor_sel=sabor_sel, count=_cart_count())
 
 ##########################################################################
 # - - F I N - - ITEM (detalle de un producto) - - - - - - - - - - - - - -
@@ -478,10 +478,7 @@ def shop_mis_compras():
                 "sabor": it[7]  # None
             })
 
-    cart=_get_cart()
-    _, _, count=_cart_totals(cart)
-
-    return render_template("shop/mis_compras.html", pedidos=pedidos, count=count)
+    return render_template("shop/mis_compras.html", pedidos=pedidos, count=_cart_count())
 
 ##########################################################################
 # - - F I N - - CARRITO (PÁGINAS) - - - - - - - - - - - - - - - - - - - -
@@ -596,11 +593,7 @@ def admin_estado_compra():
                 "sabor": it[7],
             })
 
-    # contador carrito en header (por si se quiere mostrar también en admin)
-    cart=_get_cart()
-    _, _, count=_cart_totals(cart)
-
-    return render_template("admin/estado_compra.html", pedidos=pedidos, count=count)
+    return render_template("admin/estado_compra.html", pedidos=pedidos, count=_cart_count())
 
 def admin_login_get():
     ''' Info:
@@ -702,21 +695,6 @@ def auth_registrarse_api():
 ##########################################################################
 # + + I N I C I O + + API CARRITO (AJAX) + + + + + + + + + + + + + + + + +
 ##########################################################################
-
-def cart_get_api():
-    ''' Info:
-        Devuelve (por AJAX) el estado actual del carrito del usuario
-        logueado.
-        Retorna un JSON con 'ok', 'items', 'total' y 'count'.
-    '''
-    chk=_require_login_json()
-    if chk:
-        return chk
-
-    cart=_get_cart()
-    items, total, count=_cart_totals(cart)
-    return jsonify({"ok": True, "items": items, "total": total, "count": count}), 200
-
 
 def cart_add_api():
     ''' Info:
@@ -834,20 +812,6 @@ def cart_remove_api():
 
     items, total, count=_cart_totals(cart)
     return jsonify({"ok": True, "items": items, "total": total, "count": count}), 200
-
-
-def cart_clear_api():
-    ''' Info:
-        Vacía (por AJAX) por completo el carrito del usuario logueado.
-        Retorna un JSON con 'ok' True y los totales en 0.
-    '''
-    chk=_require_login_json()
-    if chk:
-        return chk
-
-    session.pop("cart", None)
-    session.modified=True
-    return jsonify({"ok": True, "items": [], "total": 0, "count": 0}), 200
 
 ##########################################################################
 # - - F I N - - API CARRITO (AJAX) - - - - - - - - - - - - - - - - - - - -
