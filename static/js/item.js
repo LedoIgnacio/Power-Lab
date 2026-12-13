@@ -1,30 +1,35 @@
-function postJSON(url, data, callback) {
+function agregarAlCarrito(id_producto, sabor) {
   // Petición AJAX con XMLHttpRequest
   var xhr = new XMLHttpRequest();
-  xhr.open("POST", url, true);
+  xhr.open("POST", "/api/cart/add", true);
   xhr.setRequestHeader("Content-Type", "application/json");
 
   xhr.onload = function () {
-    var json = {};
+    var data = {};
     try {
-      json = JSON.parse(xhr.responseText);
+      data = JSON.parse(xhr.responseText);
     } catch (e) {
-      json = {};
+      data = {};
     }
 
-    if (xhr.status >= 200 && xhr.status < 300) {
-      callback(null, json);
-    } else {
-      if (json && json.redirect) window.location.href = json.redirect;
-      callback(json.msg || "Error", json);
+    if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
+      window.location.href = "/carrito";
+      return;
     }
+
+    if (data.redirect) {
+      window.location.href = data.redirect;
+      return;
+    }
+
+    alert(data.msg || "No se pudo agregar al carrito.");
   };
 
   xhr.onerror = function () {
-    callback("No se pudo conectar con el servidor.", {});
+    alert("No se pudo conectar con el servidor.");
   };
 
-  xhr.send(JSON.stringify(data || {}));
+  xhr.send(JSON.stringify({ id_producto: id_producto, sabor: sabor }));
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -44,13 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     if (err) err.textContent = "";
 
-    postJSON("/api/cart/add", { id_producto: id_producto, sabor: sabor }, function (errMsg, data) {
-      if (errMsg) {
-        alert(errMsg);
-        return;
-      }
-
-      window.location.href = "/carrito";
-    });
+    agregarAlCarrito(id_producto, sabor);
   });
 });

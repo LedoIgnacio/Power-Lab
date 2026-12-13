@@ -1,30 +1,35 @@
-function postJSON(url, data, callback) {
+function actualizarCarrito(url, datos) {
   // Petición AJAX con XMLHttpRequest
   var xhr = new XMLHttpRequest();
   xhr.open("POST", url, true);
   xhr.setRequestHeader("Content-Type", "application/json");
 
   xhr.onload = function () {
-    var json = {};
+    var data = {};
     try {
-      json = JSON.parse(xhr.responseText);
+      data = JSON.parse(xhr.responseText);
     } catch (e) {
-      json = {};
+      data = {};
     }
 
-    if (xhr.status >= 200 && xhr.status < 300) {
-      callback(null, json);
-    } else {
-      if (json && json.redirect) window.location.href = json.redirect;
-      callback(json.msg || "Error", json);
+    if (xhr.status >= 200 && xhr.status < 300 && data.ok) {
+      renderCart(data.items, data.total, data.count);
+      return;
     }
+
+    if (data.redirect) {
+      window.location.href = data.redirect;
+      return;
+    }
+
+    alert(data.msg || "No se pudo actualizar el carrito.");
   };
 
   xhr.onerror = function () {
-    callback("No se pudo conectar con el servidor.", {});
+    alert("No se pudo conectar con el servidor.");
   };
 
-  xhr.send(JSON.stringify(data || {}));
+  xhr.send(JSON.stringify(datos));
 }
 
 function renderCart(items, total, count) {
@@ -73,23 +78,11 @@ document.addEventListener("click", function (e) {
   var action = btn.getAttribute("data-action");
 
   if (action === "inc" || action === "dec") {
-    postJSON("/api/cart/update", { key: key, action: action }, function (err, data) {
-      if (err) {
-        alert(err);
-        return;
-      }
-      renderCart(data.items, data.total, data.count);
-    });
+    actualizarCarrito("/api/cart/update", { key: key, action: action });
   }
 
   if (action === "remove") {
-    postJSON("/api/cart/remove", { key: key }, function (err, data) {
-      if (err) {
-        alert(err);
-        return;
-      }
-      renderCart(data.items, data.total, data.count);
-    });
+    actualizarCarrito("/api/cart/remove", { key: key });
   }
 });
 
@@ -103,11 +96,5 @@ document.addEventListener("change", function (e) {
   var qty = parseInt(input.value || "1", 10);
   if (isNaN(qty) || qty < 1) qty = 1;
 
-  postJSON("/api/cart/update", { key: key, action: "set", qty: qty }, function (err, data) {
-    if (err) {
-      alert(err);
-      return;
-    }
-    renderCart(data.items, data.total, data.count);
-  });
+  actualizarCarrito("/api/cart/update", { key: key, action: "set", qty: qty });
 });
