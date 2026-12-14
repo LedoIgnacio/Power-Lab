@@ -372,13 +372,12 @@ def shop_item(id_producto):
         return redirect(url_for("productos"))
 
     sabores_rows=listarSaboresXId(id_producto)
-    sabores=[row[0] for row in sabores_rows] if sabores_rows else []
+    sabores=[]
+    if sabores_rows:
+        for row in sabores_rows:
+            sabores.append(row[0])
 
-    sabor_sel=(request.args.get("sabor") or "").strip()
-    if sabor_sel and sabor_sel.lower() not in [s.lower() for s in sabores]:
-        sabor_sel=None
-
-    return render_template("shop/item.html", p=producto, sabores=sabores, sabor_sel=sabor_sel, count=_cart_count())
+    return render_template("shop/item.html", p=producto, sabores=sabores, count=_cart_count())
 
 ##########################################################################
 # - - F I N - - ITEM (detalle de un producto) - - - - - - - - - - - - - -
@@ -719,8 +718,16 @@ def cart_add_api():
         return jsonify({"ok": False, "msg": "Producto inexistente"}), 404
 
     sabores_rows=listarSaboresXId(id_producto)
-    sabores=[row[0] for row in sabores_rows] if sabores_rows else []
-    if sabor.lower() not in [s.lower() for s in sabores]:
+    sabores=[]
+    if sabores_rows:
+        for row in sabores_rows:
+            sabores.append(row[0])
+
+    sabores_min=[]
+    for s in sabores:
+        sabores_min.append(s.lower())
+
+    if sabor.lower() not in sabores_min:
         return jsonify({"ok": False, "msg": "Sabor inválido"}), 400
 
     cart=_get_cart()
@@ -739,7 +746,7 @@ def cart_add_api():
             "imagen": _img_url(producto[6]),
             "cantidad": 1
         }
-
+        
     _set_cart(cart)
     items, total, count=_cart_totals(cart)
     return jsonify({"ok": True, "items": items, "total": total, "count": count}), 200

@@ -55,7 +55,7 @@
     <div class="Lista-productos" id="listaProductos">
       {% if items and items|length > 0 %}
         {% for it in items %}
-          <div class="Item-carrito" data-key="{{ it.key }}">
+          <div class="Item-carrito">
             <img src="{{ it.imagen }}" alt="{{ it.nombre }}">
 
             <div class="Info">
@@ -64,13 +64,13 @@
               <p>Precio: ${{ it.precio }}</p>
 
               <div class="Cantidad-control">
-                <button class="btn-cantidad" data-action="dec">-</button>
-                <input type="number" value="{{ it.cantidad }}" min="1" class="input-cantidad">
-                <button class="btn-cantidad" data-action="inc">+</button>
+                <button class="btn-cantidad" onclick="restar('{{ it.key }}')">-</button>
+                <input type="number" value="{{ it.cantidad }}" min="1" class="input-cantidad" onchange="cambiarCantidad('{{ it.key }}', this.value)">
+                <button class="btn-cantidad" onclick="sumar('{{ it.key }}')">+</button>
               </div>
             </div>
 
-            <button class="Eliminar" data-action="remove">
+            <button class="Eliminar" onclick="eliminar('{{ it.key }}')">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>
